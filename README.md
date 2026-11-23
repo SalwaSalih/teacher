@@ -31,6 +31,8 @@ Bare e-postadresser som står på den **godkjente listen** kan registrere seg. D
 3. Skriv e-postadressen i `email`, for eksempel `navn@gmail.com`. I `note` kan du skrive navnet, men det er valgfritt.
 4. Trykk **Save**. Gjenta for hver lærer.
 
+> **Enklere: bruk admin-siden.** Den første e-posten på listen blir automatisk **administrator**. Logg inn på nettsiden, så får du knappen **Admin** øverst (eller gå til `…/admin.html`). Der kan du legge til og fjerne lærere, se hvem som har registrert seg, og gjøre andre til administratorer. Bare administratorer kan se eller endre listen. Det sikres i databasen.
+
 - **Ny lærer:** legg til en rad med e-posten deres. Store og små bokstaver spiller ingen rolle.
 - **En lærer slutter:** slett raden. Da mister vedkommende tilgangen med en gang, både til chatten og til å legge inn aktiviteter.
 - Prøver noen som ikke står på listen å registrere seg, får de beskjeden *«This email doesn't have access. Contact the administrator.»*
@@ -62,7 +64,7 @@ window.APP_CONFIG = {
    - Velg **Public** (GitHub Pages er gratis for offentlige repoer)
    - Trykk **Create repository**
 2. På neste side: trykk lenken **uploading an existing file**.
-3. Dra inn disse filene og mappen fra `teacherplan`-mappen: `index.html`, `style.css`, `app.js`, `i18n.js`, `config.js`, `README.md` og mappen `supabase`.
+3. Dra inn disse filene og mappen fra `teacherplan`-mappen: `index.html`, `admin.html`, `style.css`, `app.js`, `admin.js`, `i18n.js`, `config.js`, `README.md` og mappen `supabase`.
 4. Trykk **Commit changes**.
 5. Gå til **Settings → Pages**. Under *Build and deployment*, velg:
    - Source: **Deploy from a branch**

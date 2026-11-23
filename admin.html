@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Admin</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='5' width='16' height='16' rx='2'/><path d='M16 3v4M8 3v4M4 11h16'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></svg>
+      <span id="schoolName">Activity plan</span>
+    </a>
+    <div class="user-area">
+      <div class="segmented lang" id="langSwitch" aria-label="Language / زمان"></div>
+      <div id="userArea" class="user-area"></div>
+    </div>
+  </header>
+
+  <div id="demoBanner" class="banner" hidden data-i18n="demo"></div>
+
+  <main class="container admin">
+    <a class="back-link" href="./"><span class="flip">←</span> <span data-i18n="backToPlan"></span></a>
+    <h1 data-i18n="adminTitle"></h1>
+
+    <div id="gate" class="empty" hidden></div>
+
+    <div id="adminArea" hidden>
+      <p class="intro" data-i18n="adminIntro"></p>
+
+      <form id="addForm" class="admin-add" novalidate>
+        <h2 data-i18n="addTeacher"></h2>
+        <div class="admin-add-row">
+          <label><span data-i18n="email"></span>
+            <input name="email" type="email" required autocomplete="off" dir="ltr" data-i18n-ph="emailPh" />
+          </label>
+          <label><span data-i18n="noteLabel"></span>
+            <input name="note" maxlength="100" dir="auto" data-i18n-ph="namePh" />
+          </label>
+          <button type="submit" class="btn primary" data-i18n="add"></button>
+        </div>
+        <p id="addMsg" class="status" role="status"></p>
+        <p id="addError" class="error" role="alert"></p>
+        <button type="button" class="btn small" id="copyLink" data-i18n="copyLink"></button>
+      </form>
+
+      <div class="admin-list-head">
+        <h2 data-i18n="approvedList"></h2>
+        <span id="count" class="status"></span>
+      </div>
+      <p id="listError" class="error" role="alert"></p>
+      <ul id="list" class="admin-list"></ul>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

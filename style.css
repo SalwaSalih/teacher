@@ -224,3 +224,36 @@ html[dir="rtl"] .day-heading::first-letter, html[dir="rtl"] .week-day h3::first-
 .google-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 9px 12px; font-weight: 600; }
 .divider { display: flex; align-items: center; gap: 10px; color: var(--text-2); font-size: 13px; margin-top: 12px; }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+/* Admin-side */
+a.brand { color: inherit; text-decoration: none; }
+.admin { max-width: 760px; }
+.admin h1 { font-size: 24px; margin: 8px 0 4px; }
+.admin h2 { font-size: 16px; margin: 0 0 10px; }
+.back-link { display: inline-flex; gap: 6px; color: var(--accent-text); text-decoration: none; font-size: 14px; }
+.back-link:hover { text-decoration: underline; }
+.admin .intro { color: var(--text-2); margin: 0 0 16px; }
+.admin-add { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.admin-add-row { display: flex; gap: 10px; align-items: flex-end; width: 100%; flex-wrap: wrap; }
+.admin-add-row label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--text-2); flex: 1 1 200px; min-width: 0; }
+.admin-add .status, .admin-add .error { margin: 0; }
+.admin-list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.admin-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.admin-row { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+.admin-row .who-col { flex: 1; min-width: 0; }
+.admin-name { font-weight: 600; }
+.admin-name:empty { display: none; }
+.admin-email { color: var(--text); overflow-wrap: anywhere; text-align: start; }
+.admin-meta { color: var(--text-2); font-size: 13px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.admin-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.muted { color: var(--text-2); font-weight: 400; font-size: 13px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); display: inline-block; }
+.dot.ok { background: #2e9d5b; }
+.gate-btn { display: inline-block; margin-top: 12px; text-decoration: none; }
+.admin-link { text-decoration: none; }
+@media (max-width: 560px) {
+  .admin-row { flex-direction: column; align-items: stretch; }
+  .admin-actions { justify-content: flex-start; }
+  .admin-add-row .btn { width: 100%; }
+}
+html[dir="rtl"] .admin-email { text-align: right; }

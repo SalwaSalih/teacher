@@ -130,6 +130,7 @@ function supabaseApi() {
       const { data, error } = await sb.rpc("is_approved");
       return error ? true : !!data; // ved teknisk feil: ikke kast ut brukeren, databasen beskytter uansett
     },
+    async isAdmin() { const { data, error } = await sb.rpc("is_admin"); return !error && !!data; },
     async list() { return check(await sb.from("activities").select("*").order("date")); },
     async add(a) { return check(await sb.from("activities").insert(a).select().single()); },
     async update(id, a) { return check(await sb.from("activities").update(a).eq("id", id).select().single()); },
@@ -203,6 +204,7 @@ function demoApi() {
     async signOut() { db.user = null; save(db); authCb(null); },
     async signInWithGoogle() { db.user = { id: "demo-google", email: "demo@gmail.com", name: "Google Demo" }; ensureProfile(db.user); save(db); authCb(db.user); },
     async isApproved() { return true; },
+    async isAdmin() { return true; },
     async list() { return structuredClone(db.activities); },
     async add(a) { const row = { ...a, id: crypto.randomUUID(), user_id: db.user.id, created_at: new Date().toISOString() }; db.activities.push(row); save(db); return row; },
     async update(id, a) { const i = db.activities.findIndex((x) => x.id === id); db.activities[i] = { ...db.activities[i], ...a }; save(db); return db.activities[i]; },
@@ -283,7 +285,8 @@ function render() {
 function renderUser() {
   const el = $("#userArea");
   if (state.user) {
-    el.innerHTML = `<span class="who">${esc(state.user.name)}</span><button class="btn small" id="logoutBtn" type="button">${esc(t("logout"))}</button>`;
+    const admin = state.isAdmin ? `<a class="btn small admin-link" href="admin.html">${esc(t("adminLink"))}</a>` : "";
+    el.innerHTML = `<span class="who">${esc(state.user.name)}</span>${admin}<button class="btn small" id="logoutBtn" type="button">${esc(t("logout"))}</button>`;
     $("#logoutBtn").onclick = () => api.signOut();
   } else {
     el.innerHTML = `<button class="btn small" id="loginBtn" type="button">${esc(t("login"))}</button>`;
@@ -550,8 +553,12 @@ $("#content").addEventListener("input", (e) => {
 
 /* ---------- Innlogging ---------- */
 async function enforceApproval(u) {
+  state.isAdmin = false;
   if (!u) return null;
-  if (await api.isApproved()) return u;
+  if (await api.isApproved()) {
+    state.isAdmin = await api.isAdmin(); // viser bare lenken; databasen sjekker uansett
+    return u;
+  }
   await api.signOut();
   setStatus(t("errNotApproved"));
   return null;

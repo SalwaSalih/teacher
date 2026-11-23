@@ -15,7 +15,8 @@ create table if not exists public.approved_emails (
   note       text,                      -- valgfritt, f.eks. navnet til læreren
   created_at timestamptz not null default now()
 );
--- Ingen regler = ingen kan lese eller endre listen via nettsiden. Bare du i Supabase-panelet.
+-- Administratorer kan legge til og fjerne lærere på admin-siden (admin.html).
+alter table public.approved_emails add column if not exists is_admin boolean not null default false;
 alter table public.approved_emails enable row level security;
 
 -- Lagre e-poster med små bokstaver, så «Navn@Gmail.com» og «navn@gmail.com» blir det samme.
@@ -40,6 +41,63 @@ returns boolean language sql stable security definer set search_path = '' as $$
   );
 $$;
 grant execute on function public.is_approved() to anon, authenticated;
+
+-- Er den innloggede brukeren administrator?
+create or replace function public.is_admin()
+returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (
+    select 1 from public.approved_emails a
+    where a.email = lower(coalesce(auth.jwt() ->> 'email', '')) and a.is_admin
+  );
+$$;
+grant execute on function public.is_admin() to anon, authenticated;
+
+-- BARE administratorer kan se og endre listen. Ingen andre, verken lærere eller besøkende.
+-- En administrator kan ikke fjerne seg selv eller ta bort sin egen admin-rolle,
+-- så det finnes alltid minst én administrator.
+drop policy if exists "Admin kan se listen" on public.approved_emails;
+create policy "Admin kan se listen"
+  on public.approved_emails for select to authenticated
+  using (public.is_admin());
+
+drop policy if exists "Admin kan legge til" on public.approved_emails;
+create policy "Admin kan legge til"
+  on public.approved_emails for insert to authenticated
+  with check (public.is_admin());
+
+drop policy if exists "Admin kan endre andre" on public.approved_emails;
+create policy "Admin kan endre andre"
+  on public.approved_emails for update to authenticated
+  using (public.is_admin() and email <> lower(coalesce(auth.jwt() ->> 'email', '')))
+  with check (public.is_admin());
+
+drop policy if exists "Admin kan fjerne andre" on public.approved_emails;
+create policy "Admin kan fjerne andre"
+  on public.approved_emails for delete to authenticated
+  using (public.is_admin() and email <> lower(coalesce(auth.jwt() ->> 'email', '')));
+
+-- Liste til admin-siden: godkjente e-poster + om læreren har registrert seg.
+create or replace function public.admin_teachers()
+returns table (email text, note text, is_admin boolean, created_at timestamptz, registered boolean, full_name text, last_sign_in_at timestamptz)
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not public.is_admin() then
+    raise exception 'NOT_ADMIN';
+  end if;
+  return query
+    select a.email, a.note, a.is_admin, a.created_at, (u.id is not null), p.full_name, u.last_sign_in_at
+    from public.approved_emails a
+    left join auth.users u on lower(u.email) = a.email
+    left join public.profiles p on p.id = u.id
+    order by a.is_admin desc, a.created_at;
+end $$;
+revoke execute on function public.admin_teachers() from public, anon;
+grant execute on function public.admin_teachers() to authenticated;
+
+-- Første gang: den første e-posten på listen (deg) blir administrator.
+update public.approved_emails set is_admin = true
+where email = (select email from public.approved_emails order by created_at limit 1)
+  and not exists (select 1 from public.approved_emails where is_admin);
 
 -- Stopp registrering (både e-post og Google) hvis e-posten ikke er godkjent.
 create or replace function public.check_approved_email()
@@ -189,8 +247,9 @@ grant select on public.activities to anon, authenticated;
 grant insert, update, delete on public.activities to authenticated;
 grant select, update on public.profiles to authenticated;
 grant select, insert, delete on public.messages to authenticated;
--- approved_emails: ingen tilgang fra nettsiden (bare via is_approved()).
-revoke all on public.approved_emails from anon, authenticated;
+-- approved_emails: besøkende får ingenting; innloggede får bare det reglene over tillater (= kun admin).
+revoke all on public.approved_emails from anon;
+grant select, insert, update, delete on public.approved_emails to authenticated;
 
 
 -- ---------------------------------------------------------------------
@@ -214,4 +273,4 @@ end $$;
 --    Bytt ut e-posten under med din egen og fjern "--" foran linjen,
 --    ellers kan ikke engang du registrere deg.
 -- ---------------------------------------------------------------------
--- insert into public.approved_emails (email, note) values ('din.epost@gmail.com', 'Administrator') on conflict do nothing;
+-- insert into public.approved_emails (email, note, is_admin) values ('din.epost@gmail.com', 'Administrator', true) on conflict (email) do update set is_admin = true;
