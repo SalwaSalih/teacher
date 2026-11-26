@@ -96,7 +96,7 @@ window.I18N = {
   },
 
   ku: {
-    _name: "بادینی", _locale: "ku-Arab", _dir: "rtl", _lang: "ku-Arab",
+    _name: "کوردی", _locale: "ku-Arab", _dir: "rtl", _lang: "ku-Arab",
     appName: "پلانا چالاکیان",
     demo: "دۆخێ تاقیکرنێ: زانیاری تنێ د ڤی وێبگەڕیدا دهێنە پاراستن. config.js پڕ بکە دا ب Supabase ڤە بهێتە گرێدان.",
     newActivity: "+ چالاکییەکا نوو",
