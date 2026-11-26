@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600&display=swap" />
   <link rel="stylesheet" href="style.css" />
+  <script src="icons.js"></script>
   <script src="theme.js"></script>
 </head>
 <body>
@@ -29,9 +30,9 @@
     <div class="toolbar">
       <button id="newBtn" class="btn primary" type="button"></button>
       <div class="segmented" role="tablist" data-i18n-aria="view">
-        <button type="button" role="tab" data-view="list" aria-selected="true" data-i18n="list"></button>
-        <button type="button" role="tab" data-view="week" aria-selected="false" data-i18n="week"></button>
-        <button type="button" role="tab" data-view="chat" aria-selected="false"><span data-i18n="chat"></span> <span id="chatBadge" class="count" hidden></span></button>
+        <button type="button" role="tab" data-view="list" aria-selected="true"><i data-icon="list"></i><span data-i18n="list"></span></button>
+        <button type="button" role="tab" data-view="week" aria-selected="false"><i data-icon="calendar"></i><span data-i18n="week"></span></button>
+        <button type="button" role="tab" data-view="chat" aria-selected="false"><i data-icon="chat"></i><span data-i18n="chat"></span> <span id="chatBadge" class="count" hidden></span></button>
       </div>
       <input id="search" type="search" data-i18n-ph="search" data-i18n-aria="search" />
       <select id="teacherFilter" data-i18n-aria="teacher"></select>
@@ -44,10 +45,10 @@
     </div>
 
     <div id="weekNav" class="week-nav" hidden>
-      <button id="prevWeek" class="btn" type="button" data-i18n-aria="prevWeek"><span class="flip">‹</span></button>
+      <button id="prevWeek" class="btn" type="button" data-i18n-aria="prevWeek"><i data-icon="left" class="flip"></i></button>
       <div id="weekLabel" class="week-label" aria-live="polite"></div>
-      <button id="nextWeek" class="btn" type="button" data-i18n-aria="nextWeek"><span class="flip">›</span></button>
-      <button id="todayBtn" class="btn" type="button" data-i18n="today"></button>
+      <button id="nextWeek" class="btn" type="button" data-i18n-aria="nextWeek"><i data-icon="right" class="flip"></i></button>
+      <button id="todayBtn" class="btn" type="button"><i data-icon="today"></i><span data-i18n="today"></span></button>
     </div>
 
     <div id="status" class="status" role="status"></div>
@@ -59,8 +60,8 @@
     <form id="authForm" method="dialog" class="dialog-body">
       <h2 id="authTitle"></h2>
       <div class="segmented full">
-        <button type="button" data-auth="login" aria-selected="true" data-i18n="login"></button>
-        <button type="button" data-auth="signup" aria-selected="false" data-i18n="newTeacher"></button>
+        <button type="button" data-auth="login" aria-selected="true"><i data-icon="login"></i><span data-i18n="login"></span></button>
+        <button type="button" data-auth="signup" aria-selected="false"><i data-icon="userPlus"></i><span data-i18n="newTeacher"></span></button>
       </div>
       <div id="googleRow" hidden>
         <button type="button" class="btn google-btn" id="googleBtn">

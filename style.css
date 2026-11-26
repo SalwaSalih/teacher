@@ -370,3 +370,76 @@ html[dir="rtl"] .admin-email { text-align: right; }
 
 /* Tema-knapp */
 .theme-btn { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 10px; font-size: 16px; line-height: 1; }
+
+/* ---------- Ikoner ---------- */
+.i { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.2em; }
+.btn, .segmented button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.btn.small { gap: 5px; }
+.btn.chat-back { display: none; }
+.btn.google-btn { display: flex; }
+@media (max-width: 760px) { .btn.chat-back { display: inline-flex; } }
+.btn.small .i { width: 1.05em; height: 1.05em; }
+.theme-btn .i { width: 18px; height: 18px; }
+html[dir="rtl"] .i.flip { transform: scaleX(-1); }
+.toolbar input[type="search"] {
+  padding-inline-start: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a90ab' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-size: 17px; background-position: left 12px center;
+}
+html[dir="rtl"] .toolbar input[type="search"] { background-position: right 12px center; }
+.card .time { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.card .time .i { width: 14px; height: 14px; opacity: .8; }
+.card .meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; row-gap: 2px; }
+.meta-item { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.meta-item .i, .week-item .i, .chat-hint .i { width: 14px; height: 14px; color: var(--text-2); }
+.meta-item .nw { display: inline-flex; align-items: center; gap: 5px; }
+.link-btn { display: inline-flex; align-items: center; gap: 4px; }
+.link-btn .i { width: 13px; height: 13px; }
+.week-item .t { display: flex; align-items: center; gap: 4px; }
+.chat-hint { display: flex; align-items: center; gap: 4px; }
+.avatar.group .i { width: 19px; height: 19px; }
+.admin h2 { display: flex; align-items: center; gap: 8px; }
+.admin h2 .i { color: var(--accent); }
+.back-link { align-items: center; }
+.week-nav .btn .i { width: 18px; height: 18px; }
+
+/* Små, rolige hover-effekter på ikoner */
+.i { transition: transform .2s ease; }
+#newBtn:hover .i { transform: rotate(90deg); }
+.btn.danger:hover .i { transform: rotate(-8deg); }
+.chat-form .btn:hover .i { transform: translate(2px, -2px); }
+html[dir="rtl"] .chat-form .btn:hover .i { transform: translate(-2px, -2px); }
+.back-link:hover .i { transform: translateX(-3px); }
+html[dir="rtl"] .back-link:hover .i { transform: scaleX(-1) translateX(-3px); }
+
+/* ---------- Animasjoner (rolige, kun ved visningsbytte) ---------- */
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.topbar { animation: fade-in .4s ease-out both; }
+.toolbar, .admin > * { animation: fade-up .45s cubic-bezier(.2, .7, .2, 1) both; }
+.admin > :nth-child(2) { animation-delay: 40ms; }
+.admin > :nth-child(n+3) { animation-delay: 80ms; }
+
+.enter > *, .enter .week-day { animation: fade-up .45s cubic-bezier(.2, .7, .2, 1) both; }
+.enter > :nth-child(2), .enter .week-day:nth-child(2) { animation-delay: 30ms; }
+.enter > :nth-child(3), .enter .week-day:nth-child(3) { animation-delay: 60ms; }
+.enter > :nth-child(4), .enter .week-day:nth-child(4) { animation-delay: 90ms; }
+.enter > :nth-child(5), .enter .week-day:nth-child(5) { animation-delay: 120ms; }
+.enter > :nth-child(6), .enter .week-day:nth-child(6) { animation-delay: 150ms; }
+.enter > :nth-child(7), .enter .week-day:nth-child(7) { animation-delay: 180ms; }
+.enter > :nth-child(n+8) { animation-delay: 210ms; }
+.enter > .week-grid { animation: none; }
+
+.map { animation: fade-in .35s ease-out both; }
+.chat-msgs > .msg.new { animation: fade-up .3s ease-out both; }
+
+/* Myk overgang ved bytte mellom lys og mørk modus */
+body, .topbar, .toolbar, .card, .week-day, .week-nav, .chat, .chat-list, .empty, .admin-add, .admin-row, input, select, textarea {
+  transition-property: background-color, border-color, color, box-shadow, transform;
+  transition-duration: .25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

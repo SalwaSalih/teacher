@@ -108,11 +108,11 @@ function errText(ex) {
 function render() {
   const u = state.user;
   $("#userArea").innerHTML = u
-    ? `<span class="who"><bdi>${esc(u.name)}</bdi></span><button class="btn small" id="logoutBtn" type="button">${esc(t("logout"))}</button>`
+    ? `<span class="who"><bdi>${esc(u.name)}</bdi></span><button class="btn small" id="logoutBtn" type="button">${icon("logout")}<span>${esc(t("logout"))}</span></button>`
     : "";
   if (u) $("#logoutBtn").onclick = async () => { await api.signOut(); location.href = "./"; };
 
-  const gate = !u ? `${esc(t("needLoginAdmin"))}<br><a class="btn primary gate-btn" href="./">${esc(t("login"))}</a>`
+  const gate = !u ? `${esc(t("needLoginAdmin"))}<br><a class="btn primary gate-btn" href="./">${icon("login")}<span>${esc(t("login"))}</span></a>`
     : !state.isAdmin ? esc(t("notAdmin")) : "";
   $("#gate").innerHTML = gate;
   $("#gate").hidden = !gate;
@@ -131,8 +131,8 @@ function render() {
         <div class="admin-meta"><span class="dot ${r.registered ? "ok" : ""}"></span>${esc(r.registered ? t("statusRegistered") : t("statusPending"))} · <bdi>${esc(fmtDate(r.created_at))}</bdi></div>
       </div>
       ${self ? "" : `<div class="admin-actions">
-        <button type="button" class="btn small" data-admin="${esc(r.email)}" data-value="${!r.is_admin}">${esc(r.is_admin ? t("removeAdmin") : t("makeAdmin"))}</button>
-        <button type="button" class="btn small danger" data-remove="${esc(r.email)}">${esc(t("remove"))}</button>
+        <button type="button" class="btn small" data-admin="${esc(r.email)}" data-value="${!r.is_admin}">${icon("shield")}<span>${esc(r.is_admin ? t("removeAdmin") : t("makeAdmin"))}</span></button>
+        <button type="button" class="btn small danger" data-remove="${esc(r.email)}">${icon("trash")}<span>${esc(t("remove"))}</span></button>
       </div>`}
     </li>`;
   }).join("");

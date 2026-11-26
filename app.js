@@ -276,20 +276,26 @@ function render() {
   const unread = totalUnread();
   $("#chatBadge").textContent = unread > 99 ? "99+" : String(unread);
   $("#chatBadge").hidden = !unread;
-  $("#newBtn").textContent = state.user ? t("newActivity") : t("loginToAdd");
+  $("#newBtn").innerHTML = icon(state.user ? "plus" : "login") + `<span>${esc(state.user ? t("newActivity") : t("loginToAdd"))}</span>`;
 
   renderUser();
   if (state.view === "list") renderList(); else if (state.view === "week") renderWeek(); else renderChat();
+
+  // Rolig inngangsanimasjon bare når visningen faktisk byttes (ikke ved hver oppdatering).
+  const animKey = [state.view, state.view === "week" ? toISO(state.weekStart) : "", state.view === "chat" ? state.chatWith : "",
+    state.view === "chat" ? (state.messages || []).length > 0 : state.activities.length > 0].join("|");
+  $("#content").classList.toggle("enter", animKey !== state.animKey);
+  state.animKey = animKey;
 }
 
 function renderUser() {
   const el = $("#userArea");
   if (state.user) {
-    const admin = state.isAdmin ? `<a class="btn small admin-link" href="admin.html">${esc(t("adminLink"))}</a>` : "";
-    el.innerHTML = `<span class="who">${esc(state.user.name)}</span>${admin}<button class="btn small" id="logoutBtn" type="button">${esc(t("logout"))}</button>`;
+    const admin = state.isAdmin ? `<a class="btn small admin-link" href="admin.html">${icon("shield")}<span>${esc(t("adminLink"))}</span></a>` : "";
+    el.innerHTML = `<span class="who">${esc(state.user.name)}</span>${admin}<button class="btn small" id="logoutBtn" type="button">${icon("logout")}<span>${esc(t("logout"))}</span></button>`;
     $("#logoutBtn").onclick = () => api.signOut();
   } else {
-    el.innerHTML = `<button class="btn small" id="loginBtn" type="button">${esc(t("login"))}</button>`;
+    el.innerHTML = `<button class="btn small" id="loginBtn" type="button">${icon("login")}<span>${esc(t("login"))}</span></button>`;
     $("#loginBtn").onclick = () => openAuth("login");
   }
 }
@@ -303,16 +309,16 @@ function cardHTML(a) {
   const mine = state.user && (state.user.id === a.user_id || state.isAdmin);
   const mapOpen = state.openMaps.has(a.id);
   const place = a.location
-    ? `📍 <a href="${esc(mapsLink(a.location))}" target="_blank" rel="noopener" title="${esc(t("openInMaps"))}">${esc(a.location)}</a>
-       <button class="link-btn" type="button" data-map="${esc(a.id)}" aria-expanded="${mapOpen}">${esc(mapOpen ? t("hideMap") : t("showMap"))}</button>`
+    ? `${icon("pin")}<a href="${esc(mapsLink(a.location))}" target="_blank" rel="noopener" title="${esc(t("openInMaps"))}">${esc(a.location)}</a>
+       <button class="link-btn" type="button" data-map="${esc(a.id)}" aria-expanded="${mapOpen}">${icon("map")}${esc(mapOpen ? t("hideMap") : t("showMap"))}</button>`
     : "";
-  const meta = [place, `👤 ${esc(a.teacher_name)}`].filter(Boolean).join(" · ");
+  const meta = [place, `<span class="nw">${icon("user")}${esc(a.teacher_name)}</span>`].filter(Boolean).map((x) => `<span class="meta-item">${x}</span>`).join("");
   const map = a.location && mapOpen
     ? `<iframe class="map" src="${esc(mapsEmbed(a.location))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${esc(t("mapTitle"))}: ${esc(a.location)}"></iframe>`
     : "";
   return `
     <article class="card">
-      <div class="time">${esc(timeRange(a))}</div>
+      <div class="time">${icon("clock")}<span>${esc(timeRange(a))}</span></div>
       <div class="body">
         <div class="title-row">
           <span class="title" dir="auto">${esc(a.title)}</span>
@@ -323,8 +329,8 @@ function cardHTML(a) {
         ${map}
       </div>
       ${mine ? `<div class="tools">
-        <button class="btn small" type="button" data-edit="${esc(a.id)}">${esc(t("edit"))}</button>
-        <button class="btn small danger" type="button" data-delete="${esc(a.id)}">${esc(t("delete"))}</button>
+        <button class="btn small" type="button" data-edit="${esc(a.id)}">${icon("edit")}<span>${esc(t("edit"))}</span></button>
+        <button class="btn small danger" type="button" data-delete="${esc(a.id)}">${icon("trash")}<span>${esc(t("delete"))}</span></button>
       </div>` : ""}
     </article>`;
 }
@@ -370,7 +376,7 @@ function renderWeek() {
         <div class="t">${esc(timeRange(a))}</div>
         <div class="n" dir="auto">${esc(a.title)}</div>
         <div class="t">${esc([a.grade, a.teacher_name].filter(Boolean).join(" · "))}</div>
-        ${a.location ? `<div class="t">📍 <a href="${esc(mapsLink(a.location))}" target="_blank" rel="noopener">${esc(a.location)}</a></div>` : ""}
+        ${a.location ? `<div class="t">${icon("pin")}<a href="${esc(mapsLink(a.location))}" target="_blank" rel="noopener">${esc(a.location)}</a></div>` : ""}
       </div>`).join("");
     html += `</section>`;
   }
@@ -436,7 +442,7 @@ function renderChat() {
   const content = $("#content");
   if (!state.user) {
     content.innerHTML = `<div class="empty">${esc(t("chatLoginNeeded"))}<br><br>
-      <button class="btn primary" type="button" data-chat-login>${esc(t("login"))}</button></div>`;
+      <button class="btn primary" type="button" data-chat-login>${icon("login")}<span>${esc(t("login"))}</span></button></div>`;
     return;
   }
 
@@ -459,7 +465,7 @@ function renderChat() {
     const un = key === state.chatWith ? 0 : unreadCount(key, read);
     const preview = lm ? (lm.sender_id === state.user.id ? t("you") + ": " : "") + lm.body : "";
     return `<button type="button" class="conv${key === state.chatWith ? " active" : ""}" data-conv="${esc(key)}">
-      <span class="avatar${isGroup ? " group" : ""}" aria-hidden="true">${isGroup ? "👥" : esc(initials(name))}</span>
+      <span class="avatar${isGroup ? " group" : ""}" aria-hidden="true">${isGroup ? icon("users") : esc(initials(name))}</span>
       <span class="conv-text"><span class="conv-name"><bdi>${esc(name)}</bdi></span>
         ${preview ? `<span class="conv-preview"><bdi>${esc(preview)}</bdi></span>` : ""}</span>
       ${un ? `<span class="count">${un}</span>` : ""}
@@ -471,12 +477,15 @@ function renderChat() {
   const hint = isGroup ? t("groupChatHint") : t("privateHint", { name: title });
   const msgs = convMessages(state.chatWith);
   let lastDay = null;
+  const newestId = msgs.length ? msgs[msgs.length - 1].id : null;
+  const animateId = state.lastMsgId !== undefined && newestId !== state.lastMsgId ? newestId : null;
+  state.lastMsgId = newestId;
   const bubbles = msgs.map((m) => {
     const mine = m.sender_id === state.user.id;
     const day = toISO(new Date(m.created_at));
     let sep = "";
     if (day !== lastDay) { lastDay = day; sep = `<div class="msg-day">${esc(day === toISO(new Date()) ? t("today") : fmt(new Date(m.created_at), "long"))}</div>`; }
-    return `${sep}<div class="msg${mine ? " mine" : ""}">
+    return `${sep}<div class="msg${mine ? " mine" : ""}${m.id === animateId ? " new" : ""}">
       ${!mine && isGroup ? `<div class="msg-from" dir="auto">${esc(profileName(m.sender_id))}</div>` : ""}
       <div class="bubble" dir="auto">${esc(m.body)}</div>
       <div class="msg-meta"><bdi dir="ltr">${esc(msgTime(m.created_at))}</bdi>
@@ -493,14 +502,14 @@ function renderChat() {
       </aside>
       <section class="chat-pane">
         <header class="chat-head">
-          <button type="button" class="btn small chat-back" data-chat-back aria-label="${esc(t("back"))}"><span class="flip">‹</span></button>
-          <div><div class="chat-title" dir="auto">${esc(title)}</div><div class="chat-hint">🔒 ${esc(hint)}</div></div>
+          <button type="button" class="btn small chat-back" data-chat-back aria-label="${esc(t("back"))}">${icon("left", "flip")}</button>
+          <div><div class="chat-title" dir="auto">${esc(title)}</div><div class="chat-hint">${icon("lock")}${esc(hint)}</div></div>
         </header>
         <div class="chat-msgs" id="chatMsgs">${bubbles || `<div class="chat-none">${esc(t("noMessages"))}</div>`}</div>
         <form class="chat-form" id="chatForm">
           <textarea id="chatInput" data-conv="${esc(state.chatWith)}" rows="1" maxlength="2000" dir="auto"
             placeholder="${esc(t("messagePh"))}" aria-label="${esc(t("messagePh"))}"></textarea>
-          <button class="btn primary" type="submit">${esc(t("send"))}</button>
+          <button class="btn primary" type="submit">${icon("send")}<span>${esc(t("send"))}</span></button>
         </form>
       </section>
     </div>`;

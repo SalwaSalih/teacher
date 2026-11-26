@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600&display=swap" />
   <link rel="stylesheet" href="style.css" />
+  <script src="icons.js"></script>
   <script src="theme.js"></script>
 </head>
 <body>
@@ -27,7 +28,7 @@
   <div id="demoBanner" class="banner" hidden data-i18n="demo"></div>
 
   <main class="container admin">
-    <a class="back-link" href="./"><span class="flip">←</span> <span data-i18n="backToPlan"></span></a>
+    <a class="back-link" href="./"><i data-icon="back" class="flip"></i> <span data-i18n="backToPlan"></span></a>
     <h1 data-i18n="adminTitle"></h1>
 
     <div id="gate" class="empty" hidden></div>
@@ -36,7 +37,7 @@
       <p class="intro" data-i18n="adminIntro"></p>
 
       <form id="addForm" class="admin-add" novalidate>
-        <h2 data-i18n="addTeacher"></h2>
+        <h2><i data-icon="userPlus"></i> <span data-i18n="addTeacher"></span></h2>
         <div class="admin-add-row">
           <label><span data-i18n="email"></span>
             <input name="email" type="email" required autocomplete="off" dir="ltr" data-i18n-ph="emailPh" />
@@ -44,15 +45,15 @@
           <label><span data-i18n="noteLabel"></span>
             <input name="note" maxlength="100" dir="auto" data-i18n-ph="namePh" />
           </label>
-          <button type="submit" class="btn primary" data-i18n="add"></button>
+          <button type="submit" class="btn primary"><i data-icon="plus"></i><span data-i18n="add"></span></button>
         </div>
         <p id="addMsg" class="status" role="status"></p>
         <p id="addError" class="error" role="alert"></p>
-        <button type="button" class="btn small" id="copyLink" data-i18n="copyLink"></button>
+        <button type="button" class="btn small" id="copyLink"><i data-icon="link"></i><span data-i18n="copyLink"></span></button>
       </form>
 
       <div class="admin-list-head">
-        <h2 data-i18n="approvedList"></h2>
+        <h2><i data-icon="users"></i> <span data-i18n="approvedList"></span></h2>
         <span id="count" class="status"></span>
       </div>
       <p id="listError" class="error" role="alert"></p>

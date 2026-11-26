@@ -14,7 +14,7 @@
     btn.className = "btn theme-btn";
     const paint = () => {
       const dark = root.dataset.theme === "dark";
-      btn.textContent = dark ? "☀️" : "🌙";
+      btn.innerHTML = window.icon ? window.icon(dark ? "sun" : "moon") : (dark ? "☀️" : "🌙");
       btn.setAttribute("aria-label", dark ? "Light mode" : "Dark mode");
       btn.title = btn.getAttribute("aria-label");
     };

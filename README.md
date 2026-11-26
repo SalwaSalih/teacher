@@ -64,7 +64,7 @@ window.APP_CONFIG = {
    - Velg **Public** (GitHub Pages er gratis for offentlige repoer)
    - Trykk **Create repository**
 2. På neste side: trykk lenken **uploading an existing file**.
-3. Dra inn disse filene og mappen fra `teacherplan`-mappen: `index.html`, `admin.html`, `style.css`, `app.js`, `admin.js`, `i18n.js`, `theme.js`, `config.js`, `README.md` og mappen `supabase`.
+3. Dra inn disse filene og mappen fra `teacherplan`-mappen: `index.html`, `admin.html`, `style.css`, `app.js`, `admin.js`, `i18n.js`, `theme.js`, `icons.js`, `config.js`, `README.md` og mappen `supabase`.
 4. Trykk **Commit changes**.
 5. Gå til **Settings → Pages**. Under *Build and deployment*, velg:
    - Source: **Deploy from a branch**
