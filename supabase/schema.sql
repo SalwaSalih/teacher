@@ -118,7 +118,7 @@ create trigger before_auth_user_created
 -- ---------------------------------------------------------------------
 -- 2. AKTIVITETER
 --    Alle kan SE aktivitetene. Bare godkjente lærere kan legge til,
---    og bare sine egne kan de endre eller slette.
+--    og bare sine egne kan de endre eller slette. Administratorer kan endre og slette alle.
 -- ---------------------------------------------------------------------
 create table if not exists public.activities (
   id           uuid primary key default gen_random_uuid(),
@@ -149,13 +149,13 @@ create policy "Innloggede kan legge til"
 drop policy if exists "Eier kan endre" on public.activities;
 create policy "Eier kan endre"
   on public.activities for update to authenticated
-  using (auth.uid() = user_id and public.is_approved())
-  with check (auth.uid() = user_id and public.is_approved());
+  using ((auth.uid() = user_id and public.is_approved()) or public.is_admin())
+  with check ((auth.uid() = user_id and public.is_approved()) or public.is_admin());
 
 drop policy if exists "Eier kan slette" on public.activities;
 create policy "Eier kan slette"
   on public.activities for delete to authenticated
-  using (auth.uid() = user_id and public.is_approved());
+  using ((auth.uid() = user_id and public.is_approved()) or public.is_admin());
 
 
 -- ---------------------------------------------------------------------
@@ -231,10 +231,11 @@ create policy "Sende meldinger som seg selv"
   on public.messages for insert to authenticated
   with check (sender_id = auth.uid() and public.is_approved());
 
+-- Admin kan slette meldinger i gruppechatten (men kan ikke lese andres private meldinger).
 drop policy if exists "Slette egne meldinger" on public.messages;
 create policy "Slette egne meldinger"
   on public.messages for delete to authenticated
-  using (sender_id = auth.uid());
+  using (sender_id = auth.uid() or (recipient_id is null and public.is_admin()));
 
 
 -- ---------------------------------------------------------------------

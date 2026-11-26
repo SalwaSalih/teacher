@@ -299,7 +299,8 @@ function mapsLink(place) { return "https://www.google.com/maps/search/?api=1&que
 function mapsEmbed(place) { return "https://maps.google.com/maps?q=" + encodeURIComponent(place) + "&z=15&output=embed"; }
 
 function cardHTML(a) {
-  const mine = state.user && state.user.id === a.user_id;
+  // Admin kan endre/slette alle aktiviteter; databasen sjekker det samme.
+  const mine = state.user && (state.user.id === a.user_id || state.isAdmin);
   const mapOpen = state.openMaps.has(a.id);
   const place = a.location
     ? `📍 <a href="${esc(mapsLink(a.location))}" target="_blank" rel="noopener" title="${esc(t("openInMaps"))}">${esc(a.location)}</a>
@@ -479,7 +480,7 @@ function renderChat() {
       ${!mine && isGroup ? `<div class="msg-from" dir="auto">${esc(profileName(m.sender_id))}</div>` : ""}
       <div class="bubble" dir="auto">${esc(m.body)}</div>
       <div class="msg-meta"><bdi dir="ltr">${esc(msgTime(m.created_at))}</bdi>
-        ${mine ? `<button type="button" class="link-btn" data-del-msg="${esc(m.id)}" aria-label="${esc(t("deleteMessage"))}">${esc(t("delete"))}</button>` : ""}</div>
+        ${mine || (isGroup && state.isAdmin) ? `<button type="button" class="link-btn" data-del-msg="${esc(m.id)}" aria-label="${esc(t("deleteMessage"))}">${esc(t("delete"))}</button>` : ""}</div>
     </div>`;
   }).join("");
 

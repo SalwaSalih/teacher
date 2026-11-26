@@ -54,7 +54,7 @@ window.APP_CONFIG = {
 };
 ```
 
-> Disse to nøklene er laget for å være offentlige. Sikkerheten ligger i reglene i databasen: alle kan lese, men bare innloggede lærere kan legge til, og bare sine egne aktiviteter kan de endre eller slette.
+> Disse to nøklene er laget for å være offentlige. Sikkerheten ligger i reglene i databasen: alle kan lese, men bare innloggede lærere kan legge til, og bare sine egne aktiviteter kan de endre eller slette. Administratorer kan endre og slette alle aktiviteter.
 > **Bruk aldri `service_role`- eller `secret`-nøkkelen her.**
 
 ## Steg 3: Legg siden på GitHub Pages (ca. 5 min)
@@ -64,7 +64,7 @@ window.APP_CONFIG = {
    - Velg **Public** (GitHub Pages er gratis for offentlige repoer)
    - Trykk **Create repository**
 2. På neste side: trykk lenken **uploading an existing file**.
-3. Dra inn disse filene og mappen fra `teacherplan`-mappen: `index.html`, `admin.html`, `style.css`, `app.js`, `admin.js`, `i18n.js`, `config.js`, `README.md` og mappen `supabase`.
+3. Dra inn disse filene og mappen fra `teacherplan`-mappen: `index.html`, `admin.html`, `style.css`, `app.js`, `admin.js`, `i18n.js`, `theme.js`, `config.js`, `README.md` og mappen `supabase`.
 4. Trykk **Commit changes**.
 5. Gå til **Settings → Pages**. Under *Build and deployment*, velg:
    - Source: **Deploy from a branch**
@@ -136,7 +136,7 @@ Under fanen **Chat** kan innloggede lærere skrive i en felles gruppechat («All
 
 - Bare innloggede lærere kan se chatten. Private meldinger kan bare avsender og mottaker se. Dette sikres i databasen.
 - Nye meldinger dukker opp med en gang, og fanen viser hvor mange uleste meldinger du har.
-- Du kan slette dine egne meldinger.
+- Du kan slette dine egne meldinger. Administratorer kan også slette meldinger i gruppechatten.
 
 **Har du allerede kjørt en eldre `schema.sql`?** Kjør hele `supabase/schema.sql` på nytt i SQL Editor. Det er trygt, for eksisterende aktiviteter blir ikke rørt.
 
